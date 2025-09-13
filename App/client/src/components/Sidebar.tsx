@@ -1,31 +1,47 @@
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { useFolders } from "@/hooks/use-folders";
+import { useSnippets } from "@/hooks/use-snippets";
+import { useToast } from "@/hooks/use-toast";
+import {
+  Download,
+  Folder,
+  Plus,
+  Search,
+  Star,
+  Trash2,
+  Ungroup,
+} from "lucide-react";
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Plus, Search, Ungroup, Star, Trash2, Folder, Download } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Label } from "@/components/ui/label";
-import { useSnippets } from "@/hooks/use-snippets";
-import { useFolders } from "@/hooks/use-folders";
-import { useToast } from "@/hooks/use-toast";
 
 export function Sidebar() {
   const [location] = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
   const [newFolderName, setNewFolderName] = useState("");
   const [isCreateFolderOpen, setIsCreateFolderOpen] = useState(false);
-  
+
   const { data: snippets = [] } = useSnippets({ search: searchQuery });
   const { data: folders = [], createFolder } = useFolders();
   const { toast } = useToast();
 
   const allSnippets = snippets.filter((s: any) => !s.isDeleted);
-  const favoriteSnippets = snippets.filter((s: any) => s.isFavorite && !s.isDeleted);
+  const favoriteSnippets = snippets.filter(
+    (s: any) => s.isFavorite && !s.isDeleted
+  );
   const trashedSnippets = snippets.filter((s: any) => s.isDeleted);
 
   const handleCreateFolder = async () => {
     if (!newFolderName.trim()) return;
-    
+
     try {
       await createFolder.mutateAsync({ name: newFolderName.trim() });
       setNewFolderName("");
@@ -49,20 +65,22 @@ export function Sidebar() {
       snippets: allSnippets,
       exportDate: new Date().toISOString(),
     };
-    
+
     const blob = new Blob([JSON.stringify(data, null, 2)], {
       type: "application/json",
     });
-    
+
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `snippetvault-export-${new Date().toISOString().split("T")[0]}.json`;
+    a.download = `snippetvault-export-${
+      new Date().toISOString().split("T")[0]
+    }.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    
+
     toast({
       title: "Success",
       description: "Data exported successfully",
@@ -72,16 +90,18 @@ export function Sidebar() {
   const isActive = (path: string) => location === path;
 
   return (
-    <div className="w-80 sidebar-bg border-r theme-transition flex flex-col">
+    <div className="flex flex-col border-r w-80 theme-transition sidebar-bg">
       {/* Header */}
       <div className="p-6 border-b border-border">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center">
-            <Ungroup className="text-white w-5 h-5" />
+          <div className="flex justify-center items-center bg-gradient-to-br from-primary to-secondary rounded-xl w-10 h-10">
+            <Ungroup className="w-5 h-5 text-white" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-foreground">SnippetVault</h1>
-            <p className="text-sm text-muted-foreground">Code Snippet Manager</p>
+            <h1 className="font-bold text-foreground text-xl">Snippet Vault</h1>
+            <p className="text-muted-foreground text-sm">
+              Code Snippet Manager
+            </p>
           </div>
         </div>
       </div>
@@ -89,13 +109,13 @@ export function Sidebar() {
       {/* Search */}
       <div className="p-4">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
+          <Search className="top-1/2 left-3 absolute w-4 h-4 text-muted-foreground -translate-y-1/2 transform" />
           <Input
             type="text"
             placeholder="Search snippets..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-10 bg-muted/50 border-border focus:ring-primary"
+            className="bg-muted/50 pl-10 border-border focus:ring-primary"
             data-testid="search-snippets"
           />
         </div>
@@ -105,7 +125,7 @@ export function Sidebar() {
       <nav className="flex-1 px-4 py-2 overflow-y-auto">
         {/* Platform Section */}
         <div className="mb-6">
-          <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3 px-2">
+          <h3 className="mb-3 px-2 font-semibold text-muted-foreground text-xs uppercase tracking-wider">
             Platform
           </h3>
           <ul className="space-y-1">
@@ -119,9 +139,9 @@ export function Sidebar() {
                   }`}
                   data-testid="nav-all-snippets"
                 >
-                  <Ungroup className="w-5 h-5 mr-3" />
-                  <span className="font-medium">All Snippets</span>
-                  <span className="ml-auto bg-muted text-muted-foreground px-2 py-0.5 rounded-full text-xs font-medium">
+                  <Ungroup className="mr-3 w-5 h-5" />
+                  <span className="font-medium">All Snippets 2</span>
+                  <span className="bg-muted ml-auto px-2 py-0.5 rounded-full font-medium text-muted-foreground text-xs">
                     {allSnippets.length}
                   </span>
                 </a>
@@ -137,9 +157,9 @@ export function Sidebar() {
                   }`}
                   data-testid="nav-favorites"
                 >
-                  <Star className="w-5 h-5 mr-3" />
+                  <Star className="mr-3 w-5 h-5" />
                   <span className="font-medium">Favorites</span>
-                  <span className="ml-auto bg-muted text-muted-foreground px-2 py-0.5 rounded-full text-xs font-medium">
+                  <span className="bg-muted ml-auto px-2 py-0.5 rounded-full font-medium text-muted-foreground text-xs">
                     {favoriteSnippets.length}
                   </span>
                 </a>
@@ -155,9 +175,9 @@ export function Sidebar() {
                   }`}
                   data-testid="nav-trash"
                 >
-                  <Trash2 className="w-5 h-5 mr-3" />
+                  <Trash2 className="mr-3 w-5 h-5" />
                   <span className="font-medium">Trash</span>
-                  <span className="ml-auto bg-muted text-muted-foreground px-2 py-0.5 rounded-full text-xs font-medium">
+                  <span className="bg-muted ml-auto px-2 py-0.5 rounded-full font-medium text-muted-foreground text-xs">
                     {trashedSnippets.length}
                   </span>
                 </a>
@@ -168,19 +188,22 @@ export function Sidebar() {
 
         {/* Folders Section */}
         <div>
-          <div className="flex items-center justify-between mb-3 px-2">
-            <h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+          <div className="flex justify-between items-center mb-3 px-2">
+            <h3 className="font-semibold text-muted-foreground text-xs uppercase tracking-wider">
               Folders
             </h3>
-            <Dialog open={isCreateFolderOpen} onOpenChange={setIsCreateFolderOpen}>
+            <Dialog
+              open={isCreateFolderOpen}
+              onOpenChange={setIsCreateFolderOpen}
+            >
               <DialogTrigger asChild>
                 <Button
                   variant="ghost"
                   size="sm"
-                  className="h-6 w-6 p-0 hover:bg-accent"
+                  className="hover:bg-accent p-0 w-6 h-6"
                   data-testid="button-create-folder"
                 >
-                  <Plus className="h-3 w-3" />
+                  <Plus className="w-3 h-3" />
                 </Button>
               </DialogTrigger>
               <DialogContent>
@@ -218,10 +241,12 @@ export function Sidebar() {
               </DialogContent>
             </Dialog>
           </div>
-          
+
           <ul className="space-y-1">
             {folders.map((folder: any) => {
-              const folderSnippets = allSnippets.filter((s: any) => s.folderId === folder.id);
+              const folderSnippets = allSnippets.filter(
+                (s: any) => s.folderId === folder.id
+              );
               return (
                 <li key={folder.id}>
                   <Link href={`/folder/${folder.id}`}>
@@ -233,9 +258,11 @@ export function Sidebar() {
                       }`}
                       data-testid={`nav-folder-${folder.id}`}
                     >
-                      <Folder className="w-5 h-5 mr-3" />
-                      <span className="font-medium truncate">{folder.name}</span>
-                      <span className="ml-auto bg-muted text-muted-foreground px-2 py-0.5 rounded-full text-xs font-medium">
+                      <Folder className="mr-3 w-5 h-5" />
+                      <span className="font-medium truncate">
+                        {folder.name}
+                      </span>
+                      <span className="bg-muted ml-auto px-2 py-0.5 rounded-full font-medium text-muted-foreground text-xs">
                         {folderSnippets.length}
                       </span>
                     </a>
@@ -255,7 +282,7 @@ export function Sidebar() {
           onClick={handleExport}
           data-testid="button-export-data"
         >
-          <Download className="w-4 h-4 mr-2" />
+          <Download className="mr-2 w-4 h-4" />
           Export Data
         </Button>
       </div>

@@ -56,8 +56,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const filters = {
         folderId: req.query.folderId as string,
-        isFavorite: req.query.isFavorite === "true" ? true : undefined,
-        isDeleted: req.query.isDeleted === "true" ? true : undefined,
+        isFavorite: req.query.isFavorite === "true" ? true : req.query.isFavorite === "false" ? false : undefined,
+        isDeleted: req.query.isDeleted === "true" ? true : req.query.isDeleted === "false" ? false : undefined,
         tags: req.query.tags ? (req.query.tags as string).split(",") : undefined,
         search: req.query.search as string,
       };
