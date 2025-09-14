@@ -115,7 +115,7 @@ export function Sidebar() {
             placeholder="Search snippets..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="bg-muted/50 pl-10 border-border focus:ring-primary"
+            className="bg-muted/50 dark:bg-gray-700 pl-10 border-border focus:ring-primary"
             data-testid="search-snippets"
           />
         </div>
@@ -140,7 +140,7 @@ export function Sidebar() {
                   data-testid="nav-all-snippets"
                 >
                   <Ungroup className="mr-3 w-5 h-5" />
-                  <span className="font-medium">All Snippets 2</span>
+                  <span className="font-medium">All Snippets</span>
                   <span className="bg-muted ml-auto px-2 py-0.5 rounded-full font-medium text-muted-foreground text-xs">
                     {allSnippets.length}
                   </span>

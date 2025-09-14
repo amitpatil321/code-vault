@@ -1,21 +1,21 @@
-import { useState, useEffect } from "react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { 
+import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue 
+  SelectValue,
 } from "@/components/ui/select";
-import { Badge } from "@/components/ui/badge";
-import { X } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
-import { useSnippets } from "@/hooks/use-snippets";
+import { Textarea } from "@/components/ui/textarea";
 import { useFolders } from "@/hooks/use-folders";
+import { useSnippets } from "@/hooks/use-snippets";
+import { useToast } from "@/hooks/use-toast";
 import type { Snippet } from "@shared/schema";
+import { X } from "lucide-react";
+import { useState } from "react";
 
 interface SnippetEditorProps {
   snippet?: Snippet;
@@ -24,12 +24,33 @@ interface SnippetEditorProps {
 }
 
 const LANGUAGES = [
-  "javascript", "typescript", "python", "java", "css", "html", 
-  "react", "vue", "angular", "php", "ruby", "go", "rust", 
-  "cpp", "csharp", "json", "yaml", "sql", "bash", "other"
+  "javascript",
+  "typescript",
+  "python",
+  "java",
+  "css",
+  "html",
+  "react",
+  "vue",
+  "angular",
+  "php",
+  "ruby",
+  "go",
+  "rust",
+  "cpp",
+  "csharp",
+  "json",
+  "yaml",
+  "sql",
+  "bash",
+  "other",
 ];
 
-export function SnippetEditor({ snippet, onClose, onSave }: SnippetEditorProps) {
+export function SnippetEditor({
+  snippet,
+  onClose,
+  onSave,
+}: SnippetEditorProps) {
   const [title, setTitle] = useState(snippet?.title || "");
   const [description, setDescription] = useState(snippet?.description || "");
   const [code, setCode] = useState(snippet?.code || "");
@@ -53,7 +74,7 @@ export function SnippetEditor({ snippet, onClose, onSave }: SnippetEditorProps) 
   };
 
   const handleRemoveTag = (tagToRemove: string) => {
-    setTags(tags.filter(tag => tag !== tagToRemove));
+    setTags(tags.filter((tag) => tag !== tagToRemove));
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
@@ -112,7 +133,7 @@ export function SnippetEditor({ snippet, onClose, onSave }: SnippetEditorProps) 
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-2 gap-4">
+      <div className="gap-4 grid grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="title">Title *</Label>
           <Input
@@ -123,7 +144,7 @@ export function SnippetEditor({ snippet, onClose, onSave }: SnippetEditorProps) 
             data-testid="input-snippet-title"
           />
         </div>
-        
+
         <div className="space-y-2">
           <Label htmlFor="language">Language</Label>
           <Select value={language} onValueChange={setLanguage}>
@@ -174,16 +195,20 @@ export function SnippetEditor({ snippet, onClose, onSave }: SnippetEditorProps) 
         <Label htmlFor="tags">Tags</Label>
         <div className="flex flex-wrap gap-2 mb-2">
           {tags.map((tag) => (
-            <Badge key={tag} variant="secondary" className="flex items-center gap-1">
+            <Badge
+              key={tag}
+              variant="secondary"
+              className="flex items-center gap-1"
+            >
               {tag}
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-4 w-4 p-0 hover:bg-transparent"
+                className="hover:bg-transparent p-0 w-4 h-4"
                 onClick={() => handleRemoveTag(tag)}
                 data-testid={`remove-tag-${tag}`}
               >
-                <X className="h-3 w-3" />
+                <X className="w-3 h-3" />
               </Button>
             </Badge>
           ))}
@@ -204,14 +229,18 @@ export function SnippetEditor({ snippet, onClose, onSave }: SnippetEditorProps) 
           value={code}
           onChange={(e) => setCode(e.target.value)}
           placeholder="Paste your code here..."
-          rows={12}
+          rows={8}
           className="font-mono text-sm"
           data-testid="input-snippet-code"
         />
       </div>
 
       <div className="flex justify-end space-x-2">
-        <Button variant="outline" onClick={onClose} data-testid="button-cancel-snippet">
+        <Button
+          variant="outline"
+          onClick={onClose}
+          data-testid="button-cancel-snippet"
+        >
           Cancel
         </Button>
         <Button

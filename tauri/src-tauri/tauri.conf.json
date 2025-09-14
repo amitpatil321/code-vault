@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "identifier": "com.codevault.dev",
   "build": {
-    "frontendDist": "../app/dist",
+    "frontendDist": "../../app/dist",
     "devUrl": "http://localhost:5000",
     "beforeDevCommand": "cd ../app && npm run start",
     "beforeBuildCommand": "cd ../app && npm run build"
