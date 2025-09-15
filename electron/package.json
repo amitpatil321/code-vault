@@ -1,0 +1,25 @@
+{
+  "name": "codevault",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.ts",
+  "scripts": {
+    "dev": "concurrently \"cd ../app && npm run start\" \"set NODE_ENV=development && electron .\"",
+    "start": "set NODE_ENV=development && electron ./dist/index.js",
+    "build": "tsc && electron-builder"
+  },
+  "keywords": [],
+  "author": "Amit",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@types/node": "^24.4.0",
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.0.0",
+    "electron": "^38.1.0",
+    "ts-node": "^10.9.2"
+  },
+  "dependencies": {
+    "electron-builder": "^26.0.12"
+  }
+}
